@@ -3,6 +3,7 @@
 **Status:** Proposed
 **Date:** 2026-11-13
 **Updated:** 2026-11-26 — the [ADR-018](018-ai-agent-posture.md) review decided two items this ADR had open or recommended: the Core is a per-tenant agent harness with the chat as its primary interface ([spec/harness.md](../spec/harness.md)), and the Campaign Agent is that chat with content modules enabled. Both rows move to Decided below. Status unchanged: the voter file and a name for the Core are still open.
+**Updated:** 2026-11-30 — the product side decided that the Builder is a module: one module for every kind of building, from ad art to copy, artwork and video, with its scope growing over time. It takes the Ad-art builder's place in the catalogue. The row is added to the table below as Decided. Status unchanged.
 **Sources:** `spec/product.md`, `spec/users.md`, `spec/security.md`, `spec/comms-intelligence.md`, `spec/mvp.md`, `design/architecture/system.md`, `decisions/001-platform-architecture.md`, `decisions/015-product-scope.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/019-central-services-and-metered-billing.md`, `decisions/020-central-service-line-up-and-builders.md`, `decisions/021-content-approval-pipeline.md`
 
 ## Context
@@ -30,6 +31,7 @@ This ADR is `Proposed` because two things it depends on are open: where the vote
 | The module contract and the module catalogue | Proposed |
 | The voter file as a political-lane module, outside the Core | Recommended, not decided |
 | The Campaign Agent as the chat with content modules enabled, not a module | Decided ([ADR-018 § The review](018-ai-agent-posture.md#the-review)) |
+| The Builder is a module covering ad art, copy, artwork and video, in place of the Ad-art builder | Decided (2026-11-30) |
 | A name for the Core; operator access by lane; a disabled module's data; the name "Basecamp" | Open |
 
 ### Conflicts this ADR resolves
@@ -169,7 +171,7 @@ Proposed. The names are the product side's. Every module can run in either produ
 | Radio & TV monitoring | Both | Capture (broadcast, transcribed), actor graph | Chat (digest), admin | Iteration 0 probe; transcription is a metered cost |
 | Social monitoring | Both | Capture (public accounts) | Chat, admin | Iteration 0 probe; public accounts only |
 | Press summary | Both | Capture (press), text builder | Chat (daily digest) | Iteration 0 probe |
-| Ad-art builder | Both | Builders, content pipeline, brand templates | Chat, admin | Template layouts are fine, as in the demonstration; generated images carry the review's two conditions ([ADR-020](020-central-service-line-up-and-builders.md)) |
+| Builder | Both | Builders, content pipeline, brand templates | Chat, admin | Decided as a module (below). Template layouts are fine, as in the demonstration; generated images carry the review's two conditions ([ADR-020](020-central-service-line-up-and-builders.md)) |
 | Content distribution | Both | Channel transport, content pipeline, CRM | Chat, admin | The spec's outreach, plus press and social |
 | Crisis management | Both | Monitoring modules, claims ledger, talking points | Chat, admin | Named, not yet specified |
 | Polls & surveys | Both | CRM, channel transport | Admin, chat | Named, not yet specified |
@@ -186,6 +188,7 @@ Proposed. The names are the product side's. Every module can run in either produ
 - **Crisis management is the claims-ledger workflow** at [comms-intelligence.md § 5.2 The claims ledger](../spec/comms-intelligence.md#52-the-claims-ledger): an attack surfaces in monitoring, becomes a claim, gets sourced and adjudicated, and the answer becomes a talking point. The spec has the primitive and no module by this name.
 - **Polls & surveys has no spec at all.** ADR-020 gives one rule to keep: a client's own polling is its own data and never enters the shared corpus.
 - **Fundraising & payments is one module with a shared payment layer. Decided.** In the commercial lane it means integration with ATH Móvil and other micropayment and online payment services such as Stripe. Those are the payment adapters [system.md § Payment adapter pattern](../design/architecture/system.md#payment-adapter-pattern) already specifies, so the adapters are shared by both lanes. The political lane adds donation handling on top: contribution limits, campaign-finance reporting and alliance splits ([fundraising.md](../spec/fundraising.md), [compliance.md](../spec/compliance.md)).
+- **The Builder is a module. Decided 2026-11-30.** It drafts content from a person's brief and carries each draft through the approval rounds of [ADR-021](021-content-approval-pipeline.md). It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time; it takes the place of the Ad-art builder this catalogue listed before. It calls Builders, the central service of [ADR-020](020-central-service-line-up-and-builders.md#builders-text-accepted-images-and-video-proposed), and inherits that service's bounds and its conditions on generated images and video. The demonstration's drafting and approval flow is the working version of it. No order among the kinds of building is decided here.
 - **The Campaign Agent is not a module. Decided in the [ADR-018](018-ai-agent-posture.md) review.** The agent of the demonstration is the chat with content modules enabled: a persona and a module set, not a module ([spec/harness.md § Personas](../spec/harness.md#personas)).
 
 **Named, not yet specified.** Crisis management and Polls & surveys are in the catalogue and specified nowhere. This ADR does not specify them. Each needs its own spec before it is built.
