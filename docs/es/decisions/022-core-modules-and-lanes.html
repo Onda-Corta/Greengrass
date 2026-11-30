@@ -48,6 +48,7 @@
 <p><strong>Estado:</strong> Propuesta
 <strong>Fecha:</strong> 2026-11-13
 <strong>Actualizada:</strong> 2026-11-26 — la revisión de la <a href="./018-ai-agent-posture.html">ADR-018</a> decidió dos puntos que esta ADR tenía abiertos o recomendados: el Core es un arnés de agentes por cliente con el chat como su interfaz principal (<a href="../spec/harness.html">spec/harness.md</a>), y el Agente de Campaña es ese chat con los módulos de contenido activados. Las dos filas pasan a Decidido abajo. El estado no cambia: el padrón electoral y un nombre para el Core siguen abiertos.
+<strong>Actualizada:</strong> 2026-11-30 — el lado del producto decidió que el Constructor es un módulo: un solo módulo para todo tipo de construcción, desde artes publicitarios hasta textos, ilustraciones y video, con un alcance que crece con el tiempo. Ocupa el lugar del Constructor de artes publicitarios en el catálogo. La fila se añade a la tabla de abajo como Decidido. El estado no cambia.
 <strong>Fuentes:</strong> <code>spec/product.md</code>, <code>spec/users.md</code>, <code>spec/security.md</code>, <code>spec/comms-intelligence.md</code>, <code>spec/mvp.md</code>, <code>design/architecture/system.md</code>, <code>decisions/001-platform-architecture.md</code>, <code>decisions/015-product-scope.md</code>, <code>decisions/017-sharing-contract-trust-model.md</code>, <code>decisions/019-central-services-and-metered-billing.md</code>, <code>decisions/020-central-service-line-up-and-builders.md</code>, <code>decisions/021-content-approval-pipeline.md</code></p>
 <h2 id="contexto" tabindex="-1"><a class="heading-anchor" href="#contexto" aria-hidden="true">#</a> Contexto</h2>
 <p><a href="../spec/product.html">product.md</a> describe un producto todo en uno: un CRM, una base de datos de votantes, recaudación de fondos, comunicaciones y analítica en un solo paquete, para campañas políticas de base. Cada documento posterior se construyó sobre esa forma, y sobre el supuesto de que el cliente es político.</p>
@@ -113,6 +114,10 @@
 <tr>
 <td>El Agente de Campaña como el chat con los módulos de contenido activados, no como módulo</td>
 <td>Decidido (<a href="./018-ai-agent-posture.html#la-revisi%C3%B3n">ADR-018 § The review</a>)</td>
+</tr>
+<tr>
+<td>El Constructor es un módulo que cubre artes publicitarios, textos, ilustraciones y video, en lugar del Constructor de artes publicitarios</td>
+<td>Decidido (2026-11-30)</td>
 </tr>
 <tr>
 <td>Un nombre para el Core; el acceso de los operadores por carril; los datos de un módulo desactivado; el nombre «Basecamp»</td>
@@ -365,11 +370,11 @@
 <td>Sondeo de corpus de la Iteración 0</td>
 </tr>
 <tr>
-<td>Constructor de artes publicitarios</td>
+<td>Constructor</td>
 <td>Los dos</td>
 <td>Constructores, flujo de contenido, plantillas de identidad visual</td>
 <td>Chat, administración</td>
-<td>Las composiciones con plantilla están bien, como en la demostración; las imágenes generadas llevan las dos condiciones de la revisión (<a href="./020-central-service-line-up-and-builders.html">ADR-020</a>)</td>
+<td>Decidido como módulo (abajo). Las composiciones con plantilla están bien, como en la demostración; las imágenes generadas llevan las dos condiciones de la revisión (<a href="./020-central-service-line-up-and-builders.html">ADR-020</a>)</td>
 </tr>
 <tr>
 <td>Distribución de contenido</td>
@@ -455,6 +460,7 @@
 <li><strong>Manejo de crisis es el flujo de trabajo del libro de afirmaciones</strong> de <a href="../spec/comms-intelligence.html#52-el-libro-de-afirmaciones">comms-intelligence.md § 5.2 El libro de afirmaciones</a>: un ataque aparece en el monitoreo, se vuelve una afirmación, se documenta con fuentes y se adjudica, y la respuesta se vuelve un punto de mensaje. La especificación tiene la primitiva y ningún módulo con este nombre.</li>
 <li><strong>Encuestas y sondeos no tiene especificación alguna.</strong> La ADR-020 da una regla que hay que conservar: las encuestas propias de un cliente son datos suyos y nunca entran al corpus compartido.</li>
 <li><strong>Recaudación y pagos es un solo módulo con una capa de pagos compartida. Decidido.</strong> En el carril comercial significa integración con ATH Móvil y otros servicios de micropagos y de pagos en línea, como Stripe. Esos son los adaptadores de pago que <a href="../design/architecture/system.html#patr%C3%B3n-de-adaptadores-de-pago">system.md § Patrón de adaptadores de pago</a> ya especifica, así que los dos carriles comparten los adaptadores. El carril político añade encima el manejo de donaciones: límites de contribución, reportes de financiamiento de campaña y repartos de la alianza (<a href="../spec/fundraising.html">fundraising.md</a>, <a href="../spec/compliance.html">compliance.md</a>).</li>
+<li><strong>El Constructor es un módulo. Decidido el 2026-11-30.</strong> Redacta contenido a partir del encargo de una persona y lleva cada borrador por las rondas de aprobación de la <a href="./021-content-approval-pipeline.html">ADR-021</a>. Cubre todo tipo de construcción —artes publicitarios, textos, ilustraciones, video— y su alcance crece con el tiempo; ocupa el lugar del Constructor de artes publicitarios que este catálogo listaba antes. Llama a los constructores, el servicio central de la <a href="./020-central-service-line-up-and-builders.html#constructores-el-texto-se-acepta-las-im%C3%A1genes-y-el-video-quedan-propuestos">ADR-020</a>, y hereda los límites de ese servicio y sus condiciones sobre las imágenes y los videos generados. El flujo de redacción y aprobación de la demostración es su versión que funciona. Aquí no se decide ningún orden entre los tipos de construcción.</li>
 <li><strong>El Agente de Campaña no es un módulo. Decidido en la revisión de la <a href="./018-ai-agent-posture.html">ADR-018</a>.</strong> El agente de la demostración es el chat con los módulos de contenido activados: una persona y un conjunto de módulos, no un módulo (<a href="../spec/harness.html#personas">spec/harness.md § Personas</a>).</li>
 </ul>
 <p><strong>Nombrados, todavía sin especificar.</strong> Manejo de crisis y Encuestas y sondeos están en el catálogo y no están especificados en ninguna parte. Esta ADR no los especifica. Cada uno necesita su propia especificación antes de construirse.</p>

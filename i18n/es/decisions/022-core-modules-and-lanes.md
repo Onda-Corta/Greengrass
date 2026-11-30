@@ -3,6 +3,7 @@
 **Estado:** Propuesta
 **Fecha:** 2026-11-13
 **Actualizada:** 2026-11-26 — la revisión de la [ADR-018](018-ai-agent-posture.md) decidió dos puntos que esta ADR tenía abiertos o recomendados: el Core es un arnés de agentes por cliente con el chat como su interfaz principal ([spec/harness.md](../spec/harness.md)), y el Agente de Campaña es ese chat con los módulos de contenido activados. Las dos filas pasan a Decidido abajo. El estado no cambia: el padrón electoral y un nombre para el Core siguen abiertos.
+**Actualizada:** 2026-11-30 — el lado del producto decidió que el Constructor es un módulo: un solo módulo para todo tipo de construcción, desde artes publicitarios hasta textos, ilustraciones y video, con un alcance que crece con el tiempo. Ocupa el lugar del Constructor de artes publicitarios en el catálogo. La fila se añade a la tabla de abajo como Decidido. El estado no cambia.
 **Fuentes:** `spec/product.md`, `spec/users.md`, `spec/security.md`, `spec/comms-intelligence.md`, `spec/mvp.md`, `design/architecture/system.md`, `decisions/001-platform-architecture.md`, `decisions/015-product-scope.md`, `decisions/017-sharing-contract-trust-model.md`, `decisions/019-central-services-and-metered-billing.md`, `decisions/020-central-service-line-up-and-builders.md`, `decisions/021-content-approval-pipeline.md`
 
 ## Contexto
@@ -30,6 +31,7 @@ Esta ADR está `Propuesta` porque dos cosas de las que depende siguen abiertas: 
 | El contrato de módulo y el catálogo de módulos | Propuesto |
 | El padrón electoral como módulo del carril político, fuera del Core | Recomendado, no decidido |
 | El Agente de Campaña como el chat con los módulos de contenido activados, no como módulo | Decidido ([ADR-018 § The review](018-ai-agent-posture.md#la-revisión)) |
+| El Constructor es un módulo que cubre artes publicitarios, textos, ilustraciones y video, en lugar del Constructor de artes publicitarios | Decidido (2026-11-30) |
 | Un nombre para el Core; el acceso de los operadores por carril; los datos de un módulo desactivado; el nombre «Basecamp» | Abierto |
 
 ### Conflictos que resuelve esta ADR
@@ -169,7 +171,7 @@ Propuesto. Los nombres son de quien dirige el producto. Todos los módulos puede
 | Monitoreo de radio y TV | Los dos | Captura (medios de difusión, transcritos), grafo de actores | Chat (resumen), administración | Sondeo de corpus de la Iteración 0; la transcripción es un costo medido |
 | Monitoreo de redes | Los dos | Captura (cuentas públicas) | Chat, administración | Sondeo de corpus de la Iteración 0; solo cuentas públicas |
 | Resumen de prensa | Los dos | Captura (prensa), constructor de texto | Chat (resumen diario) | Sondeo de corpus de la Iteración 0 |
-| Constructor de artes publicitarios | Los dos | Constructores, flujo de contenido, plantillas de identidad visual | Chat, administración | Las composiciones con plantilla están bien, como en la demostración; las imágenes generadas llevan las dos condiciones de la revisión ([ADR-020](020-central-service-line-up-and-builders.md)) |
+| Constructor | Los dos | Constructores, flujo de contenido, plantillas de identidad visual | Chat, administración | Decidido como módulo (abajo). Las composiciones con plantilla están bien, como en la demostración; las imágenes generadas llevan las dos condiciones de la revisión ([ADR-020](020-central-service-line-up-and-builders.md)) |
 | Distribución de contenido | Los dos | Transporte por canal, flujo de contenido, CRM | Chat, administración | El contacto de la especificación, más prensa y redes |
 | Manejo de crisis | Los dos | Módulos de monitoreo, libro de afirmaciones, puntos de mensaje | Chat, administración | Nombrado, todavía sin especificar |
 | Encuestas y sondeos | Los dos | CRM, transporte por canal | Administración, chat | Nombrado, todavía sin especificar |
@@ -186,6 +188,7 @@ Propuesto. Los nombres son de quien dirige el producto. Todos los módulos puede
 - **Manejo de crisis es el flujo de trabajo del libro de afirmaciones** de [comms-intelligence.md § 5.2 El libro de afirmaciones](../spec/comms-intelligence.md#52-el-libro-de-afirmaciones): un ataque aparece en el monitoreo, se vuelve una afirmación, se documenta con fuentes y se adjudica, y la respuesta se vuelve un punto de mensaje. La especificación tiene la primitiva y ningún módulo con este nombre.
 - **Encuestas y sondeos no tiene especificación alguna.** La ADR-020 da una regla que hay que conservar: las encuestas propias de un cliente son datos suyos y nunca entran al corpus compartido.
 - **Recaudación y pagos es un solo módulo con una capa de pagos compartida. Decidido.** En el carril comercial significa integración con ATH Móvil y otros servicios de micropagos y de pagos en línea, como Stripe. Esos son los adaptadores de pago que [system.md § Patrón de adaptadores de pago](../design/architecture/system.md#patrón-de-adaptadores-de-pago) ya especifica, así que los dos carriles comparten los adaptadores. El carril político añade encima el manejo de donaciones: límites de contribución, reportes de financiamiento de campaña y repartos de la alianza ([fundraising.md](../spec/fundraising.md), [compliance.md](../spec/compliance.md)).
+- **El Constructor es un módulo. Decidido el 2026-11-30.** Redacta contenido a partir del encargo de una persona y lleva cada borrador por las rondas de aprobación de la [ADR-021](021-content-approval-pipeline.md). Cubre todo tipo de construcción —artes publicitarios, textos, ilustraciones, video— y su alcance crece con el tiempo; ocupa el lugar del Constructor de artes publicitarios que este catálogo listaba antes. Llama a los constructores, el servicio central de la [ADR-020](020-central-service-line-up-and-builders.md#constructores-el-texto-se-acepta-las-imágenes-y-el-video-quedan-propuestos), y hereda los límites de ese servicio y sus condiciones sobre las imágenes y los videos generados. El flujo de redacción y aprobación de la demostración es su versión que funciona. Aquí no se decide ningún orden entre los tipos de construcción.
 - **El Agente de Campaña no es un módulo. Decidido en la revisión de la [ADR-018](018-ai-agent-posture.md).** El agente de la demostración es el chat con los módulos de contenido activados: una persona y un conjunto de módulos, no un módulo ([spec/harness.md § Personas](../spec/harness.md#personas)).
 
 **Nombrados, todavía sin especificar.** Manejo de crisis y Encuestas y sondeos están en el catálogo y no están especificados en ninguna parte. Esta ADR no los especifica. Cada uno necesita su propia especificación antes de construirse.

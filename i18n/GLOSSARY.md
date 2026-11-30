@@ -1181,7 +1181,8 @@ Los nombres en español son los del texto original.
 | Radio & TV monitoring | **Monitoreo de radio y TV** |
 | Social monitoring | **Monitoreo de redes** |
 | Press summary | **Resumen de prensa** |
-| Ad-art builder | **Constructor de artes publicitarios** |
+| Ad-art builder | **Constructor de artes publicitarios** *(histórico desde el 2026-11-30: el módulo pasó a ser el Constructor)* |
+| Builder (el módulo) | **Constructor** *(decidido el 2026-11-30; cubre artes publicitarios, textos —copy—, ilustraciones —artwork— y video; distinto de los constructores, el servicio central)* |
 | Electoral analysis | **Análisis electoral** |
 | Crisis management | **Manejo de crisis** |
 | Polls & surveys | **Encuestas y sondeos** |

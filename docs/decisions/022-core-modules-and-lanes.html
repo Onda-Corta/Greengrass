@@ -50,6 +50,7 @@
 <p><strong>Status:</strong> Proposed
 <strong>Date:</strong> 2026-11-13
 <strong>Updated:</strong> 2026-11-26 — the <a href="./018-ai-agent-posture.html">ADR-018</a> review decided two items this ADR had open or recommended: the Core is a per-tenant agent harness with the chat as its primary interface (<a href="../spec/harness.html">spec/harness.md</a>), and the Campaign Agent is that chat with content modules enabled. Both rows move to Decided below. Status unchanged: the voter file and a name for the Core are still open.
+<strong>Updated:</strong> 2026-11-30 — the product side decided that the Builder is a module: one module for every kind of building, from ad art to copy, artwork and video, with its scope growing over time. It takes the Ad-art builder's place in the catalogue. The row is added to the table below as Decided. Status unchanged.
 <strong>Sources:</strong> <code>spec/product.md</code>, <code>spec/users.md</code>, <code>spec/security.md</code>, <code>spec/comms-intelligence.md</code>, <code>spec/mvp.md</code>, <code>design/architecture/system.md</code>, <code>decisions/001-platform-architecture.md</code>, <code>decisions/015-product-scope.md</code>, <code>decisions/017-sharing-contract-trust-model.md</code>, <code>decisions/019-central-services-and-metered-billing.md</code>, <code>decisions/020-central-service-line-up-and-builders.md</code>, <code>decisions/021-content-approval-pipeline.md</code></p>
 <h2 id="context" tabindex="-1"><a class="heading-anchor" href="#context" aria-hidden="true">#</a> Context</h2>
 <p><a href="../spec/product.html">product.md</a> describes an all-in-one product: a CRM, a voter database, fundraising, communications and analytics in one package, for grassroots political campaigns. Every document since has built on that shape, and on the assumption that the client is political.</p>
@@ -115,6 +116,10 @@
 <tr>
 <td>The Campaign Agent as the chat with content modules enabled, not a module</td>
 <td>Decided (<a href="./018-ai-agent-posture.html#the-review">ADR-018 § The review</a>)</td>
+</tr>
+<tr>
+<td>The Builder is a module covering ad art, copy, artwork and video, in place of the Ad-art builder</td>
+<td>Decided (2026-11-30)</td>
 </tr>
 <tr>
 <td>A name for the Core; operator access by lane; a disabled module's data; the name &quot;Basecamp&quot;</td>
@@ -367,11 +372,11 @@
 <td>Iteration 0 probe</td>
 </tr>
 <tr>
-<td>Ad-art builder</td>
+<td>Builder</td>
 <td>Both</td>
 <td>Builders, content pipeline, brand templates</td>
 <td>Chat, admin</td>
-<td>Template layouts are fine, as in the demonstration; generated images carry the review's two conditions (<a href="./020-central-service-line-up-and-builders.html">ADR-020</a>)</td>
+<td>Decided as a module (below). Template layouts are fine, as in the demonstration; generated images carry the review's two conditions (<a href="./020-central-service-line-up-and-builders.html">ADR-020</a>)</td>
 </tr>
 <tr>
 <td>Content distribution</td>
@@ -457,6 +462,7 @@
 <li><strong>Crisis management is the claims-ledger workflow</strong> at <a href="../spec/comms-intelligence.html#52-the-claims-ledger">comms-intelligence.md § 5.2 The claims ledger</a>: an attack surfaces in monitoring, becomes a claim, gets sourced and adjudicated, and the answer becomes a talking point. The spec has the primitive and no module by this name.</li>
 <li><strong>Polls &amp; surveys has no spec at all.</strong> ADR-020 gives one rule to keep: a client's own polling is its own data and never enters the shared corpus.</li>
 <li><strong>Fundraising &amp; payments is one module with a shared payment layer. Decided.</strong> In the commercial lane it means integration with ATH Móvil and other micropayment and online payment services such as Stripe. Those are the payment adapters <a href="../design/architecture/system.html#payment-adapter-pattern">system.md § Payment adapter pattern</a> already specifies, so the adapters are shared by both lanes. The political lane adds donation handling on top: contribution limits, campaign-finance reporting and alliance splits (<a href="../spec/fundraising.html">fundraising.md</a>, <a href="../spec/compliance.html">compliance.md</a>).</li>
+<li><strong>The Builder is a module. Decided 2026-11-30.</strong> It drafts content from a person's brief and carries each draft through the approval rounds of <a href="./021-content-approval-pipeline.html">ADR-021</a>. It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time; it takes the place of the Ad-art builder this catalogue listed before. It calls Builders, the central service of <a href="./020-central-service-line-up-and-builders.html#builders-text-accepted-images-and-video-proposed">ADR-020</a>, and inherits that service's bounds and its conditions on generated images and video. The demonstration's drafting and approval flow is the working version of it. No order among the kinds of building is decided here.</li>
 <li><strong>The Campaign Agent is not a module. Decided in the <a href="./018-ai-agent-posture.html">ADR-018</a> review.</strong> The agent of the demonstration is the chat with content modules enabled: a persona and a module set, not a module (<a href="../spec/harness.html#personas">spec/harness.md § Personas</a>).</li>
 </ul>
 <p><strong>Named, not yet specified.</strong> Crisis management and Polls &amp; surveys are in the catalogue and specified nowhere. This ADR does not specify them. Each needs its own spec before it is built.</p>
