@@ -331,7 +331,7 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .split-row-num { flex: none; min-width: 2ch; text-align: end; font-size: var(--text-sm); line-height: var(--text-base-leading); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .split-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0\.5); }
 .split-row-title { font-size: var(--text-base); line-height: var(--text-base-leading); font-weight: var(--font-semibold); }
-.split-row-note { font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text-secondary); }
+.split-row-note { font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .split-row-chev { display: none; flex: none; align-self: center; color: var(--color-text-tertiary); }
 .split-group { position: sticky; inset-block-start: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--touch-target-min); padding: 0 var(--space-4); border: 0; border-block-end: var(--border-width) solid var(--color-border); background: var(--color-surface-sunken); color: var(--color-text-secondary); font: inherit; text-align: start; cursor: pointer; }
 .split-group:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: calc(-1 * var(--focus-ring-width)); }
