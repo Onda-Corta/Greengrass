@@ -137,6 +137,8 @@ Structural components that organize page content.
 | `Layout/Cluster` | Horizontal flex with wrapping and consistent gap. | |
 | `Layout/SplitView` | Two-pane resizable layout (list + detail). | Desktop only. |
 | `Layout/DetailPanel` | Slide-out right panel for contextual detail. | Dismissable, resizable. |
+| `Layout/ModuleHeader` | The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own. | At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. `.module-head` in `site-wf/assets/wf.css`; see `/wf/shell/module-header`. |
+| `Layout/ModuleToolbar` | A module's own controls, in one row under its header: its tabs at the start, its tools at the end. | The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. `.module-toolbar`. |
 
 ### 6. Navigation
 
@@ -308,7 +310,7 @@ This composability means fewer specialized components and more flexible reuse.
 | Typography | 7 | Text rendering |
 | Buttons | 8 | Interactive triggers |
 | Forms | 16 | Data input |
-| Layout | 12 | Structure |
+| Layout | 14 | Structure |
 | Navigation | 10 | Movement |
 | Data Display | 12 | Data presentation |
 | Feedback | 7 | Status communication |
@@ -317,9 +319,9 @@ This composability means fewer specialized components and more flexible reuse.
 | Field Mode | 10 | Field-specific |
 | Dashboard | 7 | Dashboard-specific |
 | Specialized | 13 | Feature-specific |
-| **Total** | **~125** | |
+| **Total** | **~127** | |
 
-Approximately **125 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
+Approximately **127 components** compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.
 
 ---
 
