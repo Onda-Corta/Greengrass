@@ -309,6 +309,57 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
   .module-toolbar-tools { width: 100%; margin-inline-start: 0; padding-block: var(--space-2); }
 }
 
+/* Layout/SplitView: a list of a module's parts down the left third, and the part chosen in it on the right. Both
+   panes scroll on their own inside one bordered box, which is the window's height less --split-view-inset (the
+   page's padding above and below it), so whatever sits above it (an intro) scrolls away first. A row is a title and
+   one line saying what it holds; the chosen row carries aria-current and the primary rule on its leading edge. Rows
+   can sit under folding group headers (.split-group, aria-expanded). The detail opens with its head: the part's
+   title, then its actions. A row is always chosen on a wide screen. REVISIT: the inventory and
+   responsive-strategy.md describe a resizable split view on desktop; this one has a fixed split. */
+.split-view { --split-view-inset: var(--space-12); display: grid; grid-template-columns: minmax(15rem, 4fr) minmax(0, 8fr); height: calc(100dvh - var(--split-view-inset)); min-height: 24rem; background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+.split-list, .split-detail { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+.split-list { border-inline-end: var(--border-width) solid var(--color-border); }
+.split-list ul { list-style: none; margin: 0; padding: 0; }
+.split-list ul[hidden] { display: none; }
+.split-detail { min-width: 0; }
+.split-detail:focus { outline: none; }
+.split-row { display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) - 3px); border: 0; border-block-end: var(--border-width) solid var(--color-border); border-inline-start: 3px solid transparent; background: none; color: var(--color-text); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: background-color var(--duration-fast) var(--easing-fast); }
+.split-row:hover { background: var(--color-surface-sunken); color: var(--color-text); text-decoration: none; }
+.split-row:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.split-row[aria-current]:not([aria-current="false"]) { border-inline-start-color: var(--color-primary); background: var(--color-primary-subtle); }
+.split-row[aria-current]:not([aria-current="false"]) .split-row-title { color: var(--color-primary-active); }
+.split-row-num { flex: none; min-width: 2ch; text-align: end; font-size: var(--text-sm); line-height: var(--text-base-leading); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.split-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0\.5); }
+.split-row-title { font-size: var(--text-base); line-height: var(--text-base-leading); font-weight: var(--font-semibold); }
+.split-row-note { font-size: var(--text-sm); line-height: var(--text-sm-leading); color: var(--color-text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.split-row-chev { display: none; flex: none; align-self: center; color: var(--color-text-tertiary); }
+.split-group { position: sticky; inset-block-start: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--touch-target-min); padding: 0 var(--space-4); border: 0; border-block-end: var(--border-width) solid var(--color-border); background: var(--color-surface-sunken); color: var(--color-text-secondary); font: inherit; text-align: start; cursor: pointer; }
+.split-group:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: calc(-1 * var(--focus-ring-width)); }
+.split-group .icon { flex: none; transition: transform var(--duration-fast) var(--easing-fast); }
+.split-group[aria-expanded="false"] .icon { transform: rotate(-90deg); }
+.split-group-count { margin-inline-start: auto; font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-tertiary); font-variant-numeric: tabular-nums; }
+.split-detail-body { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6); }
+.split-detail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.split-detail-head h2 { min-width: 0; font-size: var(--text-2xl); line-height: var(--text-2xl-leading); font-weight: var(--font-semibold); text-wrap: balance; }
+.split-detail-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.split-back { display: none; }
+/* On a phone one pane shows at a time: data-pane="list" (no row chosen) or "detail" (a row chosen, with a link back
+   to the list). Rows lose the chosen marks and gain a chevron; the panes drop their own scroll and the page scrolls. */
+@media (max-width: 767.98px) {
+  .split-view { display: block; height: auto; min-height: 0; overflow: visible; }
+  .split-list, .split-detail { overflow: visible; }
+  .split-list { border-inline-end: 0; }
+  .split-list > ul:last-child > li:last-child > .split-row { border-block-end: 0; }
+  .split-view[data-pane="list"] .split-detail, .split-view[data-pane="detail"] .split-list { display: none; }
+  .split-row[aria-current]:not([aria-current="false"]) { border-inline-start-color: transparent; background: none; }
+  .split-row[aria-current]:not([aria-current="false"]) .split-row-title { color: var(--color-text); }
+  .split-row-chev { display: block; }
+  .split-row { min-height: var(--touch-target-min); }
+  .split-detail-body { padding: var(--space-4); }
+  .split-detail-head h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); }
+  .split-back { display: inline-flex; align-self: flex-start; }
+}
+
 /* Layout/DetailPanel + Overlay/NotificationDrawer */
 .detail { width: var(--detail-panel-width); flex: none; background: var(--color-surface-raised); border-inline-start: var(--border-width) solid var(--color-border); box-shadow: var(--elevation-3); display: flex; flex-direction: column; }
 .panel-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-block-end: var(--border-width) solid var(--color-border); min-height: var(--space-16); }
