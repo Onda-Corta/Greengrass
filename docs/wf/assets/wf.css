@@ -275,6 +275,40 @@ a.card:hover, .card.interactive:hover { box-shadow: var(--elevation-2); text-dec
 .crumbs .icon { width: var(--icon-xs); height: var(--icon-xs); }
 .crumbs [aria-current] { color: var(--color-text); font-weight: var(--font-medium); }
 
+/* Layout/ModuleHeader: the header over a module of the app frame. The frame draws it above the tool it frames: the
+   module's name and its badges, the tool's address and the frame's actions. A module at its own address draws it too,
+   with no address or actions. The page under it draws no title of its own. */
+.module-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--color-surface-raised); border-block-end: var(--border-width) solid var(--color-border); }
+.module-head-id { display: flex; flex-direction: column; gap: var(--space-0\.5); min-width: 0; }
+.module-head-title { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.module-head-title h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-lg); line-height: var(--text-lg-leading); font-weight: var(--font-semibold); }
+.module-head-title .badge { flex: none; }
+.module-head-title a.badge { color: var(--color-text); text-decoration: none; transition: border-color var(--duration-fast) var(--easing-fast), background-color var(--duration-fast) var(--easing-fast); }
+.module-head-title a.badge:hover { border-color: var(--color-border-strong); background: var(--color-surface-raised); text-decoration: none; }
+.module-head-addr { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40rem; font-family: var(--font-mono); font-size: var(--text-xs); line-height: var(--text-xs-leading); color: var(--color-text-secondary); }
+.module-head-actions { flex: none; flex-wrap: nowrap; }
+/* Layout/ModuleToolbar: a module's own controls, in one row right under its header: the module's tabs at the start,
+   its tools at the end. It shares the header's surface and inline padding, so the tabs line up under the module's
+   name. A module with no controls of its own draws no row. */
+.module-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 var(--space-4); min-height: var(--space-12); padding-inline: var(--space-6); background: var(--color-surface-raised); border-block-end: var(--border-width) solid var(--color-border); }
+.module-toolbar > .tabs { border-block-end: 0; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.module-toolbar > .tabs::-webkit-scrollbar { display: none; }
+.module-toolbar > .tabs .tab { display: inline-flex; align-items: center; margin-block-end: 0; white-space: nowrap; }
+.module-toolbar-tools { margin-inline-start: auto; align-self: center; display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-1); }
+/* On a phone the header is where the module's name shows: the name and badges stay (cut with an ellipsis), the
+   address goes, and the actions become icon-only touch targets. The toolbar's tabs take their own line. */
+@media (max-width: 767.98px) {
+  .module-head { padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); gap: var(--space-2); }
+  .module-head-addr { display: none; }
+  .module-head-actions { gap: 0; }
+  .module-head-actions .btn { width: var(--touch-target-min); min-height: var(--touch-target-min); padding: 0; background: none; border-color: transparent; color: var(--color-text-secondary); }
+  .module-head-actions .btn:hover { background: var(--color-surface-sunken); color: var(--color-text); }
+  .module-head-actions .btn-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .module-toolbar { padding-inline: var(--space-4); }
+  .module-toolbar > .tabs { flex-basis: 100%; }
+  .module-toolbar-tools { width: 100%; margin-inline-start: 0; padding-block: var(--space-2); }
+}
+
 /* Layout/DetailPanel + Overlay/NotificationDrawer */
 .detail { width: var(--detail-panel-width); flex: none; background: var(--color-surface-raised); border-inline-start: var(--border-width) solid var(--color-border); box-shadow: var(--elevation-3); display: flex; flex-direction: column; }
 .panel-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5); border-block-end: var(--border-width) solid var(--color-border); min-height: var(--space-16); }

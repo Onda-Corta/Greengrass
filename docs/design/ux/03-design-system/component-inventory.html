@@ -443,6 +443,16 @@ Button/Danger
 <td>Slide-out right panel for contextual detail.</td>
 <td>Dismissable, resizable.</td>
 </tr>
+<tr>
+<td><code>Layout/ModuleHeader</code></td>
+<td>The header over a module of the app frame: the module's name and badges, the tool's address, and the frame's actions. The frame draws it, and the page under it draws no title of its own.</td>
+<td>At the module's own address, the module draws it with no address or actions. On a phone: name and badges, icon-only actions. <code>.module-head</code> in <code>site-wf/assets/wf.css</code>; see <code>/wf/shell/module-header</code>.</td>
+</tr>
+<tr>
+<td><code>Layout/ModuleToolbar</code></td>
+<td>A module's own controls, in one row under its header: its tabs at the start, its tools at the end.</td>
+<td>The header's surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws none. <code>.module-toolbar</code>.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="6-navigation" tabindex="-1"><a class="heading-anchor" href="#6-navigation" aria-hidden="true">#</a> 6. Navigation</h3>
@@ -998,7 +1008,7 @@ Button/Danger
 </tr>
 <tr>
 <td>Layout</td>
-<td>12</td>
+<td>14</td>
 <td>Structure</td>
 </tr>
 <tr>
@@ -1043,12 +1053,12 @@ Button/Danger
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~125</strong></td>
+<td><strong>~127</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>Approximately <strong>125 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
+<p>Approximately <strong>127 components</strong> compose the entire design system. This is a moderately large system — comparable to mature design systems like Carbon (IBM) or Polaris (Shopify), reflecting the platform's breadth.</p>
 <hr>
 <h2 id="open-questions" tabindex="-1"><a class="heading-anchor" href="#open-questions" aria-hidden="true">#</a> Open Questions</h2>
 <ol>
