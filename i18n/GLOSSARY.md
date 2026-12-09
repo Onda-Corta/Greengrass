@@ -1440,3 +1440,18 @@ enmiendas que la revisión deja en los demás documentos.
 | contract key | **llave de contrato** | La tienen los miembros, nunca GreenGrass; rota al cambiar la membresía. |
 | kept so the reversal is visible | **se conserva para que el cambio de criterio quede a la vista** | Fórmula fija de las notas de reversión. |
 | cross-organization dedup | **deduplicación entre organizaciones** | Ya en uso. Lo que la capa anterior prometía y el bus no reemplaza. |
+
+# Términos añadidos para el encabezado y la barra de herramientas del módulo
+
+## Reglas resueltas
+
+- El encabezado del módulo lo dibuja el marco de la aplicación sobre la herramienta que enmarca. No es la *barra superior* de `Layout/Shell`: el marco de la demo (`core.ondacorta.net`) no tiene barra superior.
+- Lo que el encabezado lleva tras el nombre son **distintivos** (de estado: *Beta*, *Demo*), como ya fija la entrada `badge`.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| module header (`Layout/ModuleHeader`) | **encabezado del módulo** | El nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. |
+| module toolbar (`Layout/ModuleToolbar`) | **barra de herramientas del módulo** | La fila de controles propios del módulo, bajo su encabezado: pestañas al principio, herramientas al final. |
+| app frame | **marco de la aplicación** | Ya en uso en el inventario de componentes (`Layout/Shell`). |

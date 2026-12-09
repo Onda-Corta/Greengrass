@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Module header and module toolbar · GreenGrass wireframes</title>
+<script>
+// ?solo=<id> shows one specimen and nothing else (the phone and dark frames below load this page that way);
+// ?modo=dark draws it in dark mode.
+(function () { var q = new URLSearchParams(location.search), d = document.documentElement;
+  if (q.get('modo') === 'dark') d.setAttribute('data-color-mode', 'dark');
+  if (q.get('solo')) d.setAttribute('data-solo', q.get('solo')); })();
+</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/wf.css">
+<style>
+ body { background: var(--color-surface-sunken); color: var(--color-text); }
+ .doc { max-width: 72rem; margin-inline: auto; padding: var(--space-10) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+ .doc > h1 { font-size: var(--text-3xl); line-height: var(--text-3xl-leading); }
+ .doc > h2 { font-size: var(--text-xl); line-height: var(--text-xl-leading); margin-block-start: var(--space-6); }
+ .doc p, .doc li { max-width: 75ch; }
+ .doc code { font-family: var(--font-mono); font-size: var(--text-xs); }
+ .spec { display: flex; flex-direction: column; gap: var(--space-2); }
+ .spec > .label { font-size: var(--text-sm); color: var(--color-text-secondary); }
+ .frame { border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+ .frame .content { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); min-height: 7rem; }
+ .bar { height: var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+ .bar.w1 { width: 60%; } .bar.w2 { width: 85%; } .bar.w3 { width: 40%; }
+ .daynav .date { font-size: var(--text-sm); font-weight: var(--font-semibold); min-width: 12ch; text-align: center; }
+ .row { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-start; }
+ iframe { border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); }
+ /* One specimen alone, edge to edge. */
+ :root[data-solo] body { background: var(--color-surface); overflow: hidden; }
+ :root[data-solo] .doc { padding: 0; max-width: none; gap: 0; }
+ :root[data-solo] .doc > :not(.spec), :root[data-solo] .spec > .label { display: none; }
+ :root[data-solo] .spec { display: none; }
+ :root[data-solo="frame"] #frame, :root[data-solo="tabs"] #tabs, :root[data-solo="tools"] #tools, :root[data-solo="own"] #own { display: flex; }
+ :root[data-solo] .frame { border: 0; border-radius: 0; min-height: 100vh; }
+</style>
+</head>
+<body>
+<main class="doc">
+<h1>Module header and module toolbar</h1>
+<p class="muted"><code>Layout/ModuleHeader</code> and <code>Layout/ModuleToolbar</code> in <code>design/ux/03-design-system/component-inventory.md</code>, styled by <code>.module-head</code> and <code>.module-toolbar</code> in <a href="../assets/wf.css">assets/wf.css</a>. The app frame (<code>core.ondacorta.net</code>) draws the module header above the tool it frames: the module's name and badges, the tool's address, and the frame's actions. The framed page draws no title of its own. Its own controls (its tabs, a date, a refresh) go in the module toolbar, one row under the header with the same surface and inline padding, so the tabs line up under the module's name. A module with no controls of its own draws no toolbar. Narrow the window under 768 px for the phone rules, or see the phone frames below.</p>
+
+<section class="spec" id="frame">
+ <span class="label">Header only: a module with no controls of its own</span>
+ <div class="frame">
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Voz y tono</h1></div><span class="module-head-addr">https://banco-ausubo.ondacorta.net/#/voz</span></div>
+   <div class="btn-group module-head-actions"><button class="btn btn-ghost btn-sm" type="button" title="Cambiar dirección"><i data-ic="pencil"></i><span class="btn-label">Cambiar dirección</span></button><button class="btn btn-secondary btn-sm" type="button" title="Recargar"><i data-ic="refresh-cw"></i><span class="btn-label">Recargar</span></button><a class="btn btn-secondary btn-sm" href="#" title="Abrir en pestaña nueva"><i data-ic="external-link"></i><span class="btn-label">Abrir en pestaña nueva</span></a></div></header>
+  <div class="content"><div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div></div>
+ </div>
+</section>
+
+<section class="spec" id="tabs">
+ <span class="label">Header with a status badge, and a toolbar with tabs and tools</span>
+ <div class="frame">
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Monitor de difusión</h1><span class="badge badge-info">Beta</span></div><span class="module-head-addr">https://onda-corta-ui.onda-corta.workers.dev/</span></div>
+   <div class="btn-group module-head-actions"><button class="btn btn-ghost btn-sm" type="button" title="Cambiar dirección"><i data-ic="pencil"></i><span class="btn-label">Cambiar dirección</span></button><button class="btn btn-secondary btn-sm" type="button" title="Recargar"><i data-ic="refresh-cw"></i><span class="btn-label">Recargar</span></button><a class="btn btn-secondary btn-sm" href="#" title="Abrir en pestaña nueva"><i data-ic="external-link"></i><span class="btn-label">Abrir en pestaña nueva</span></a></div></header>
+  <div class="module-toolbar">
+   <nav class="tabs" role="tablist" aria-label="Vistas"><button class="tab" role="tab" type="button" aria-selected="true">Parrilla</button><button class="tab" role="tab" type="button" aria-selected="false">Informe del día</button><button class="tab" role="tab" type="button" aria-selected="false">Análisis</button><button class="tab" role="tab" type="button" aria-selected="false">Nombres</button></nav>
+   <div class="module-toolbar-tools daynav"><button class="btn btn-icon btn-sm" type="button" aria-label="Día anterior"><i data-ic="chevron-left"></i></button><span class="date">9 dic 2026</span><button class="btn btn-icon btn-sm" type="button" aria-label="Día siguiente"><i data-ic="chevron-right"></i></button><button class="btn btn-icon btn-sm" type="button" aria-label="Ir a una fecha"><i data-ic="calendar"></i></button><button class="btn btn-secondary btn-sm" type="button">Hoy</button></div>
+  </div>
+  <div class="content"><div class="bar w2"></div><div class="bar w1"></div><div class="bar w3"></div></div>
+ </div>
+</section>
+
+<section class="spec" id="tools">
+ <span class="label">Header with a badge that links to the tool's control page, and a toolbar with tools only</span>
+ <div class="frame">
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Gestor de campañas</h1><a class="badge" href="#" title="Control de la demo">Demo</a></div><span class="module-head-addr">https://demo.ondacorta.net/operator</span></div>
+   <div class="btn-group module-head-actions"><button class="btn btn-ghost btn-sm" type="button" title="Cambiar dirección"><i data-ic="pencil"></i><span class="btn-label">Cambiar dirección</span></button><button class="btn btn-secondary btn-sm" type="button" title="Recargar"><i data-ic="refresh-cw"></i><span class="btn-label">Recargar</span></button><a class="btn btn-secondary btn-sm" href="#" title="Abrir en pestaña nueva"><i data-ic="external-link"></i><span class="btn-label">Abrir en pestaña nueva</span></a></div></header>
+  <div class="module-toolbar">
+   <div class="module-toolbar-tools"><span class="fresh"><i data-ic="clock"></i>Actualizado hace 5 s</span><button class="btn btn-icon btn-sm" type="button" aria-label="Actualizar"><i data-ic="refresh-cw"></i></button></div>
+  </div>
+  <div class="content"><div class="bar w1"></div><div class="bar w3"></div><div class="bar w2"></div></div>
+ </div>
+</section>
+
+<section class="spec" id="own">
+ <span class="label">At the module's own address: the same header, with no address and no actions</span>
+ <div class="frame">
+  <header class="module-head"><div class="module-head-id"><div class="module-head-title"><h1>Constructor</h1><a class="badge" href="#" title="Control de la demo">Demo</a></div></div></header>
+  <div class="content"><div class="bar w2"></div><div class="bar w1"></div><div class="bar w3"></div></div>
+ </div>
+</section>
+
+<h2>Phone (390 px)</h2>
+<div class="row">
+ <iframe src="?solo=frame" width="390" height="260" title="Header only, phone"></iframe>
+ <iframe src="?solo=tabs" width="390" height="260" title="Toolbar with tabs and tools, phone"></iframe>
+ <iframe src="?solo=tools" width="390" height="260" title="Toolbar with tools only, phone"></iframe>
+</div>
+
+<h2>Dark mode</h2>
+<div class="row">
+ <iframe src="?solo=tabs&amp;modo=dark" width="760" height="240" title="Toolbar with tabs and tools, dark"></iframe>
+ <iframe src="?solo=tools&amp;modo=dark" width="760" height="240" title="Toolbar with tools only, dark"></iframe>
+</div>
+</main>
+<script src="../assets/icons.js"></script>
+<script>document.querySelectorAll('i[data-ic]').forEach(function (el) { el.outerHTML = window.ic(el.getAttribute('data-ic'), 'sm'); });</script>
+</body>
+</html>
