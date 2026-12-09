@@ -1455,3 +1455,20 @@ enmiendas que la revisión deja en los demás documentos.
 | module header (`Layout/ModuleHeader`) | **encabezado del módulo** | El nombre del módulo y sus distintivos, la dirección de la herramienta y las acciones del marco. |
 | module toolbar (`Layout/ModuleToolbar`) | **barra de herramientas del módulo** | La fila de controles propios del módulo, bajo su encabezado: pestañas al principio, herramientas al final. |
 | app frame | **marco de la aplicación** | Ya en uso en el inventario de componentes (`Layout/Shell`). |
+
+# Términos añadidos para la vista dividida
+
+## Reglas resueltas
+
+- La **vista dividida** (`Layout/SplitView`, ya en esta tabla) se construyó primero para los módulos de Estrategia del marco de la aplicación. Sus dos panes son **la lista** y **el detalle**; *detalle* a secas no es el *panel de detalle* (`Layout/DetailPanel`), que se despliega desde la derecha.
+- El botón que ocupa el lugar de una acción que todavía no existe dice **Próximamente** y no hace nada.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| list pane | **lista** | El panel izquierdo de la vista dividida. |
+| detail pane | **detalle** | El panel derecho de la vista dividida. Distinto del *panel de detalle*. |
+| chosen row | **fila elegida** | La que lleva `aria-current`; su contenido está en el detalle. |
+| group header | **encabezado de grupo** | Plegable; agrupa filas de la lista y dice cuántas tiene. |
+| coming soon | **Próximamente** | Etiqueta de un botón desactivado donde irá una acción futura. |
