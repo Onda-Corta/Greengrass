@@ -9,7 +9,7 @@
 window.GG_DEMOS = {
   cliente: { nombre: '*Core', logo: '' },
   demos: [
-    { id: 'monitor', nombre: 'Monitor de difusión', corto: 'Monitor', name: 'Broadcast monitor', short: 'Monitor', icono: 'tv', url: 'https://onda-corta-ui.onda-corta.workers.dev' },
+    { id: 'monitor', nombre: 'Monitor de difusión', corto: 'Monitor', name: 'Broadcast monitor', short: 'Monitor', icono: 'tv', url: 'https://monitor.ondacorta.net' },
     { id: 'constructor', nombre: 'Gestor de campañas', corto: 'Campañas', name: 'Campaign Manager', short: 'Campaigns', icono: 'megaphone', url: 'https://demo.ondacorta.net/operator' }
   ]
 };
